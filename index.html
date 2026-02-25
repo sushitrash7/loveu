@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Para ti <3 💌</title>
+    <style>
+        body {
+            background: #000000;
+            font-family: "Georgia", serif;
+            text-align: center;
+            padding-top: 80px;
+            overflow-x: hidden;
+        }
+
+        /* Corazones flotantes */
+        .heart-float {
+            position: fixed;
+            top: 100%;
+            font-size: 20px;
+            color: #ff5c8a;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-120vh) scale(1.8); opacity: 0; }
+        }
+
+        /* Sobre */
+        .envelope {
+            width: 200px;
+            height: 140px;
+            background: #ffb3c6;
+            margin: auto;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255,255,255,0.3);
+            animation: jump 1.4s infinite;
+        }
+
+        @keyframes jump {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .envelope:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 70px solid #ff8fab;
+            border-radius: 10px;
+        }
+
+        .heart {
+            font-size: 40px;
+            position: absolute;
+            top: 50px;
+            left: 0;
+            right: 0;
+            margin: auto;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* Página de la carta */
+        #letterPage {
+            display: none;
+            margin-top: 50px;
+            background: white;
+            padding: 30px;
+            width: 85%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(255,255,255,0.25);
+            animation: fadeIn 1.5s;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #cc3366;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #typedText {
+            white-space: pre-line;
+            display: inline;
+        }
+
+        /* Estilo del botón */
+        #btnAceptar {
+            display: none; 
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #ff8fab;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: "Georgia", serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #btnAceptar:hover {
+            background-color: #ff5c8a;
+            transform: scale(1.05);
+        }
+
+        h2 {
+            color: #ff8fab;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f9c1da10d.mp3?filename=romantic-piano-110336.mp3" type="audio/mpeg">
+    </audio>
+
+    <h2 id="mainTitle">Para ti, amor :3 💌</h2>
+
+    <div class="envelope" id="envelopeContainer" onclick="openLetter()">
+        <div class="heart">❤️</div>
+    </div>
+
+    <div id="letterPage">
+        <div id="typedText"></div>
+        <br>
+        <button id="btnAceptar" onclick="enviarMensaje()">Aceptar cita</button>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-float');
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 8000);
+        }
+        setInterval(createHeart, 700);
+
+        // Mensaje corregido (dentro de las comillas invertidas)
+        const message = `Hola guapa,
+
+Espero estés teniendo un buen día, quiero que recuerdes que te amo con todo mi 💗, que estoy muy orgulloso de ti, de todo lo que haces cada día y la pasión que le dedicas a todo lo que te gusta, sigue adelante que estoy siempre atrás de ti para apoyarte :3
+
+¿Quieres tener una cita hoy para cocinar y ver GG? 🐸
+
+Confirma aquí abajo 👇`;
+
+        let i = 0;
+        let isTyping = false;
+
+        function openLetter() {
+            if (isTyping) return;
+            
+            document.getElementById('envelopeContainer').style.display = 'none';
+            document.getElementById('letterPage').style.display = 'block';
+            document.getElementById('bgm').play();
+            
+            // Reiniciar valores
+            i = 0;
+            document.getElementById("typedText").innerHTML = "";
+            document.getElementById("btnAceptar").style.display = "none";
+            document.getElementById("btnAceptar").innerHTML = "Aceptar cita";
+            document.getElementById("btnAceptar").disabled = false;
+            document.getElementById("btnAceptar").style.backgroundColor = "#ff8fab";
+            
+            typeMessage();
+        }
+
+        function typeMessage() {
+            isTyping = true;
+            if (i < message.length) {
+                document.getElementById("typedText").innerHTML = message.substring(0, i + 1);
+                i++;
+                setTimeout(typeMessage, 40);
+            } else {
+                isTyping = false;
+                document.getElementById("btnAceptar").style.display = "inline-block";
+            }
+        }
+
+        function enviarMensaje() {
+            const btn = document.getElementById("btnAceptar");
+            btn.innerHTML = "Cita aceptada, enviada";
+            btn.style.backgroundColor = "#4CAF50";
+            btn.disabled = true;
+
+            // Volver al sobre después de 2 segundos
+            setTimeout(() => {
+                document.getElementById('letterPage').style.display = 'none';
+                document.getElementById('envelopeContainer').style.display = 'block';
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
